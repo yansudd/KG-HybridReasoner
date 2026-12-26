@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KG-HybridReasoner · 知识图谱多跳推理</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#workspace" data-view-link="workspace" aria-label="KG-HybridReasoner 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <path d="M11 13 L24 7 L37 13 L37 28 L24 35 L11 28 Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M11 13 L24 21 L37 13 M24 21 L24 35" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="11" cy="13" r="3.2" fill="currentColor"/>
+          <circle cx="24" cy="7" r="3.2" fill="currentColor"/>
+          <circle cx="37" cy="13" r="3.2" fill="currentColor"/>
+          <circle cx="24" cy="21" r="3.8" fill="#F59E0B"/>
+          <circle cx="37" cy="28" r="3.2" fill="currentColor"/>
+          <circle cx="24" cy="35" r="3.2" fill="currentColor"/>
+          <circle cx="11" cy="28" r="3.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>KG-HybridReasoner</strong>
+        <small>Multi-hop Reasoning Lab</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-item is-active" data-view="workspace">
+        <span class="nav-index">01</span><span>推理工作台</span>
+      </button>
+      <button class="nav-item" data-view="dashboard">
+        <span class="nav-index">02</span><span>实验看板</span>
+      </button>
+      <button class="nav-item" data-view="about">
+        <span class="nav-index">03</span><span>系统说明</span>
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <span class="status-pill"><span class="status-dot"></span><span id="top-status">本地服务就绪</span></span>
+      <a class="github-link" id="github-link" href="https://github.com/yansudd/KG-HybridReasoner" target="_blank" rel="noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="view is-active" id="view-workspace" data-view-panel="workspace">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> COURSE PROJECT · KNOWLEDGE GRAPH QA</div>
+          <h1>让多跳推理<span class="headline-accent">有据可循</span></h1>
+          <p class="hero-lead">
+            以 MetaQA 电影知识图谱为底座，把 A* 启发式搜索、MCTS、遗传权重优化、
+            小样本对比检索与语义引导组合成一条可解释的推理流水线。
+            每个答案都附带一条可执行的知识图谱路径。
+          </p>
+          <div class="hero-chips" aria-label="系统组件">
+            <span class="chip chip-light"><i class="chip-dot"></i>A* / MCTS</span>
+            <span class="chip chip-light"><i class="chip-dot"></i>54 条路径模式</span>
+            <span class="chip chip-light"><i class="chip-dot"></i>少样本对比检索</span>
+            <span class="chip chip-light"><i class="chip-dot"></i>遗传算法</span>
+            <span class="chip chip-light"><i class="chip-dot"></i>LLM 语义接口</span>
+          </div>
+        </div>
+        <div class="hero-board" aria-label="知识图谱统计">
+          <div class="board-label">GRAPH OVERVIEW</div>
+          <div class="board-value"><span id="hero-entities">—</span><small>实体</small></div>
+          <div class="board-divider"></div>
+          <div class="board-grid">
+            <div><strong id="hero-triples">—</strong><span>三元组</span></div>
+            <div><strong id="hero-relations">—</strong><span>关系</span></div>
+            <div><strong id="hero-paths">—</strong><span>路径模式</span></div>
+            <div><strong id="hero-fewshot">—</strong><span>少样本示例</span></div>
+          </div>
+          <div class="board-foot">
+            <span class="pulse-dot"></span> 本地离线可运行 · 无 GPU 依赖
+          </div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">01 / REASONING WORKBENCH</span>
+          <h2>从一个问题出发</h2>
+        </div>
+        <p>输入一个带 <code>[实体]</code> 标记的英文问题，或直接选择下方的示例与随机测试题。</p>
+      </div>
+
+      <div id="error-banner" class="error-banner" hidden></div>
+      <div class="workspace-grid">
+        <section class="panel query-panel" aria-labelledby="query-title">
+          <div class="panel-head">
+            <div>
+              <span class="panel-label">QUERY</span>
+              <h3 id="query-title">构造问题</h3>
+            </div>
+            <button id="btn-random" class="ghost-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.2c2.2 0 3.6.9 5 2.7l1 1.3M20 7h-3.2c-2.2 0-3.6.9-5 2.7l-1 1.3M4 17h3.2c2.2 0 3.6-.9 5-2.7l1-1.3M20 17h-3.2c-2.2 0-3.6-.9-5-2.7l-1-1.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m18 5 2 2-2 2M18 15l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              随机抽题
+            </button>
+          </div>
+
+          <div class="example-strip" id="example-strip" aria-label="推荐问题"></div>
+
+          <label class="field-label" for="question-input">问题 <span class="field-hint">用 [实体] 标记主题实体</span></label>
+          <textarea id="question-input" class="question-input" rows="3" spellcheck="false"
+            placeholder="例如：who acted in [The Last Castle]"></textarea>
+
+          <div class="control-row">
+            <div class="control-group">
+              <span class="field-label">跳数</span>
+              <div class="segmented" id="hop-segment" role="group" aria-label="最大跳数">
+                <button type="button" data-hop="auto" class="is-active">自动</button>
+                <button type="button" data-hop="1">1-hop</button>
+                <button type="button" data-hop="2">2-hop</button>
+                <button type="button" data-hop="3">3-hop</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="field-label">搜索方式</span>
+              <div class="segmented" id="method-segment" role="group" aria-label="搜索方式">
+                <button type="button" data-method="full" class="is-active">完整方法</button>
+                <button type="button" data-method="astar">A*</button>
+                <button type="button" data-method="mcts">MCTS</button>
+                <button type="button" data-method="bfs">BFS</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="query-actions">
+            <button id="btn-run" class="primary-button" type="button">
+              <span class="button-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="button-copy"><strong>开始推理</strong><small>Ctrl + Enter</small></span>
+            </button>
+            <button id="btn-compare" class="secondary-button" type="button">
+              对比全部方法
+            </button>
+          </div>
+
+          <div class="panel-note">
+            <span class="note-dot"></span>
+            <span>演示默认使用离线语义解析；配置本地/远程 LLM 后，语义引导接口会自动启用。</span>
+          </div>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="panel-head">
+            <div>
+              <span class="panel-label">OUTPUT</span>
+              <h3 id="result-title">推理结果</h3>
+            </div>
+            <span class="method-badge" id="result-method">FULL</span>
+          </div>
+
+          <div id="result-loading" class="result-loading" hidden>
+            <div class="loader"></div>
+            <strong>正在检索路径、验证证据…</strong>
+            <span>候选路径 → KG 验证 → 证据链回溯</span>
+          </div>
+
+          <div id="result-empty" class="result-empty">
+            <div class="empty-graphic" aria-hidden="true">
+              <svg viewBox="0 0 220 150">
+                <path d="M30 110 C 62 62, 91 58, 118 84 S 165 112, 192 54" fill="none" stroke="#D8E2EE" stroke-width="2" stroke-dasharray="7 7"/>
+                <circle cx="31" cy="110" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+                <circle cx="82" cy="71" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+                <circle cx="128" cy="92" r="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+                <circle cx="188" cy="55" r="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="3"/>
+                <path d="M45 40 h42 M45 50 h27" stroke="#C7D5E5" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <strong>等待一个值得追问的问题</strong>
+            <p>A* 与 MCTS 会在路径假设空间中找到候选关系链，再回到知识图谱中验证答案与证据。</p>
+          </div>
+
+          <div id="result-content" class="result-content" hidden></div>
+        </section>
+      </div>
+
+      <div class="insight-grid" id="insight-grid" hidden>
+        <section class="panel insight-card" id="insight-semantic"></section>
+        <section class="panel insight-card" id="insight-retrieval"></section>
+        <section class="panel insight-card" id="insight-search"></section>
+      </div>
+
+      <section class="panel comparison-panel" id="comparison-panel" hidden>
+        <div class="panel-head">
+          <div>
+            <span class="panel-label">COMPARISON</span>
+            <h3>同一问题的搜索策略对比</h3>
+          </div>
+          <span class="muted-tag">5 种策略 · 同一语义打分</span>
+        </div>
+        <div id="comparison-content"></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-dashboard" data-view-panel="dashboard">
+      <div class="page-intro">
+        <div>
+          <span class="section-kicker">02 / EXPERIMENT DASHBOARD</span>
+          <h1>把方法差异<span class="headline-accent">变成证据</span></h1>
+        </div>
+        <p>以下指标由 <code>scripts/run_experiments.py</code> 在固定随机种子上自动生成，前端只负责展示，不手写结果。</p>
+      </div>
+      <div id="dashboard-empty" class="panel empty-panel" hidden></div>
+      <div id="dashboard-content" hidden>
+        <div class="kpi-row" id="kpi-row"></div>
+        <div class="dashboard-grid">
+          <section class="panel chart-panel">
+            <div class="panel-head">
+              <div><span class="panel-label">ACCURACY</span><h3>各跳数 Exact Match</h3></div>
+              <span class="muted-tag">测试样本</span>
+            </div>
+            <div id="accuracy-bars" class="bar-chart"></div>
+          </section>
+          <section class="panel chart-panel">
+            <div class="panel-head">
+              <div><span class="panel-label">SEARCH COST</span><h3>KG 路径验证次数</h3></div>
+              <span class="muted-tag">越少越好</span>
+            </div>
+            <div id="cost-bars" class="bar-chart"></div>
+          </section>
+        </div>
+        <div class="dashboard-grid wide-left">
+          <section class="panel">
+            <div class="panel-head">
+              <div><span class="panel-label">MAIN TABLE</span><h3>主实验结果</h3></div>
+              <span class="muted-tag">EM / F1</span>
+            </div>
+            <div class="table-wrap" id="main-table"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div><span class="panel-label">ABLATION</span><h3>组件消融</h3></div>
+              <span class="muted-tag">BFS 固定排序</span>
+            </div>
+            <div class="table-wrap" id="ablation-table"></div>
+          </section>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div><span class="panel-label">GA</span><h3>遗传算法搜索轨迹</h3></div>
+              <span class="muted-tag" id="ga-weights-label">权重</span>
+            </div>
+            <div id="ga-chart" class="ga-chart"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div><span class="panel-label">ROBUSTNESS</span><h3>模板留出与拒答</h3></div>
+              <span class="muted-tag">泛化检查</span>
+            </div>
+            <div id="robustness" class="robustness"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-about" data-view-panel="about">
+      <div class="page-intro">
+        <div>
+          <span class="section-kicker">03 / SYSTEM NOTES</span>
+          <h1>从问题到<span class="headline-accent">证据链</span></h1>
+        </div>
+        <p>一个为课程演示而做的、可复现的混合推理系统。所有 Python 依赖均为标准库。</p>
+      </div>
+
+      <section class="panel architecture-panel">
+        <div class="panel-head">
+          <div><span class="panel-label">ARCHITECTURE</span><h3>系统流水线</h3></div>
+          <span class="muted-tag">离线可运行</span>
+        </div>
+        <div class="pipeline">
+          <article class="pipeline-step">
+            <span class="step-no">01</span>
+            <h4>语义解析</h4>
+            <p>识别主题实体、桥接角色（演员/导演/编剧）与目标类型，输出可解释的语义特征。</p>
+            <span class="step-tech">bridge · target · direction</span>
+          </article>
+          <div class="pipeline-arrow" aria-hidden="true"></div>
+          <article class="pipeline-step">
+            <span class="step-no">02</span>
+            <h4>少样本检索</h4>
+            <p>对 54 条路径模式做对比式 TF-IDF 检索，以正类匹配减去最强竞争类得到归一化先验。</p>
+            <span class="step-tech">250 prototypes · ≤5 per path</span>
+          </article>
+          <div class="pipeline-arrow" aria-hidden="true"></div>
+          <article class="pipeline-step">
+            <span class="step-no">03</span>
+            <h4>混合搜索</h4>
+            <p>A* 用语义先验做前缀优先，MCTS 用 UCT 探索候选路径，三路候选再统一复排。</p>
+            <span class="step-tech">A* · MCTS · trie</span>
+          </article>
+          <div class="pipeline-arrow" aria-hidden="true"></div>
+          <article class="pipeline-step">
+            <span class="step-no">04</span>
+            <h4>证据校验</h4>
+            <p>将关系路径执行到知识图谱，回溯一条真实三元组链；证据不足时明确拒答。</p>
+            <span class="step-tech">reach · evidence · abstain</span>
+          </article>
+        </div>
+        <div class="architecture-note">
+          <div>
+            <h4>可插拔大模型语义引导</h4>
+            <p>系统提供 OpenAI 兼容接口与本地 llama.cpp 适配器。LLM 输出的 BRIDGE/TARGET 计划可与解析器对照，也可作为低置信问题的语义提示；主搜索仍以确定性解析器保证可复现。</p>
+          </div>
+          <div class="arch-mini">
+            <span class="mini-label">LLM STATUS</span>
+            <strong id="arch-llm-status">检测中…</strong>
+            <span class="mini-hint" id="arch-llm-hint">—</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="about-grid">
+        <section class="panel">
+          <div class="panel-head"><div><span class="panel-label">DATASET</span><h3>MetaQA 电影知识库</h3></div></div>
+          <div id="about-dataset" class="fact-list"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><span class="panel-label">QUICK START</span><h3>一键运行</h3></div></div>
+          <div class="quickstart">
+            <ol>
+              <li><span>01</span><div><strong>双击 <code>run_demo.bat</code></strong><small>Windows 下无需安装任何 Python 依赖</small></div></li>
+              <li><span>02</span><div><strong>浏览器自动打开</strong><small>默认 http://127.0.0.1:8765/</small></div></li>
+              <li><span>03</span><div><strong>选择 3-hop 示例并点击“开始推理”</strong><small>查看答案、证据链与搜索诊断</small></div></li>
+              <li><span>04</span><div><strong>对比全部方法并录制视频</strong><small>建议 40–50 秒，展示右侧证据与下方搜索对比</small></div></li>
+            </ol>
+            <div class="repo-box">
+              <span>GitHub</span>
+              <code>https://github.com/yansudd/KG-HybridReasoner</code>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel design-panel">
+        <div class="panel-head"><div><span class="panel-label">DESIGN NOTES</span><h3>为什么这样设计</h3></div></div>
+        <div class="design-grid">
+          <article><span>01</span><h4>先有证据，再谈答案</h4><p>系统从不直接生成实体；所有输出都由可执行路径回到知识图谱验证，因而不会凭空编造图谱外的名字。</p></article>
+          <article><span>02</span><h4>搜索负责效率，检索负责先验</h4><p>A* 的启发式来自语义特征与检索得分；在同样的排序函数下，A* 只验证少量叶子，BFS 则枚举全部候选。</p></article>
+          <article><span>03</span><h4>模板不是开放域</h4><p>MetaQA 的问答模板高度结构化。即使 2/3-hop 接近饱和，也不代表系统能处理任意自然语言或任意图谱。</p></article>
+          <article><span>04</span><h4>拒绝比猜测更诚实</h4><p>实体不在图谱、没有非空路径、置信度过低或单跳目标类型不匹配时，系统返回明确的“证据不足”。</p></article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>KG-HybridReasoner · 人工智能课程论文项目</span>
+    <span>吴佑权 · 软件工程7班 · 202425220720</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

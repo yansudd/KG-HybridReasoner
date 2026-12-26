@@ -1,0 +1,66 @@
+{
+  "what does [Bug Hall] appear in": {
+    "target": "MOVIE",
+    "bridge": "ACTOR",
+    "provider": "llama.cpp",
+    "latency_ms": 790.3,
+    "raw": "BRIDGE=ACTOR\nTARGET=MOVIE",
+    "hop": 1
+  },
+  "what is the release year of the film [Darkness]": {
+    "target": "YEAR",
+    "bridge": null,
+    "provider": "llama.cpp",
+    "latency_ms": 664.6,
+    "raw": "BRIDGE=MOVIE\nTARGET=YEAR",
+    "hop": 1
+  },
+  "what are the primary languages in the movies directed by [Emmanuel Laurent]": {
+    "target": "LANGUAGE",
+    "bridge": "DIRECTOR",
+    "provider": "llama.cpp",
+    "latency_ms": 612.9,
+    "raw": "BRIDGE=DIRECTOR\nTARGET=LANGUAGE",
+    "hop": 2
+  },
+  "when were the movies starred by [Amy Acker] released": {
+    "target": "YEAR",
+    "bridge": "ACTOR",
+    "provider": "llama.cpp",
+    "latency_ms": 645.3,
+    "raw": "BRIDGE=ACTOR\nTARGET=YEAR",
+    "hop": 2
+  },
+  "what genres are the films acted by [Tygh Runyan] in": {
+    "target": "GENRE",
+    "bridge": "ACTOR",
+    "provider": "llama.cpp",
+    "latency_ms": 631.3,
+    "raw": "BRIDGE=ACTOR\nTARGET=GENRE",
+    "hop": 2
+  },
+  "who directed movies for the writer of [Permanent Vacation]": {
+    "target": "DIRECTOR",
+    "bridge": "WRITER",
+    "provider": "llama.cpp",
+    "latency_ms": 626.3,
+    "raw": "BRIDGE=WRITER\nTARGET=DIRECTOR",
+    "hop": 3
+  },
+  "what types are the movies written by the writer of [The Devil to Pay!]": {
+    "target": "GENRE",
+    "bridge": "WRITER",
+    "provider": "llama.cpp",
+    "latency_ms": 614.9,
+    "raw": "BRIDGE=WRITER\nTARGET=GENRE",
+    "hop": 3
+  },
+  "the films that share actors with the film [Joe Dirt] are directed by who": {
+    "target": "DIRECTOR",
+    "bridge": "ACTOR",
+    "provider": "llama.cpp",
+    "latency_ms": 614.8,
+    "raw": "BRIDGE=ACTOR\nTARGET=DIRECTOR",
+    "hop": 3
+  }
+}

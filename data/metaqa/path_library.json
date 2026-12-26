@@ -1,0 +1,539 @@
+[
+  {
+    "id": "p000",
+    "actions": [
+      "+starred_actors"
+    ],
+    "hops": 1,
+    "chain": "电影 → 演员",
+    "description": "正向 演员"
+  },
+  {
+    "id": "p001",
+    "actions": [
+      "+directed_by"
+    ],
+    "hops": 1,
+    "chain": "电影 → 导演",
+    "description": "正向 导演"
+  },
+  {
+    "id": "p002",
+    "actions": [
+      "+written_by"
+    ],
+    "hops": 1,
+    "chain": "电影 → 编剧",
+    "description": "正向 编剧"
+  },
+  {
+    "id": "p003",
+    "actions": [
+      "+release_year"
+    ],
+    "hops": 1,
+    "chain": "电影 → 年份",
+    "description": "正向 上映年份"
+  },
+  {
+    "id": "p004",
+    "actions": [
+      "+has_genre"
+    ],
+    "hops": 1,
+    "chain": "电影 → 类型",
+    "description": "正向 类型"
+  },
+  {
+    "id": "p005",
+    "actions": [
+      "+in_language"
+    ],
+    "hops": 1,
+    "chain": "电影 → 语言",
+    "description": "正向 语言"
+  },
+  {
+    "id": "p006",
+    "actions": [
+      "+has_tags"
+    ],
+    "hops": 1,
+    "chain": "电影 → 标签",
+    "description": "正向 标签"
+  },
+  {
+    "id": "p007",
+    "actions": [
+      "+has_imdb_rating"
+    ],
+    "hops": 1,
+    "chain": "电影 → 评分",
+    "description": "正向 IMDb 评分"
+  },
+  {
+    "id": "p008",
+    "actions": [
+      "+has_imdb_votes"
+    ],
+    "hops": 1,
+    "chain": "电影 → 票数",
+    "description": "正向 IMDb 票数"
+  },
+  {
+    "id": "p009",
+    "actions": [
+      "-starred_actors"
+    ],
+    "hops": 1,
+    "chain": "演员 → 电影",
+    "description": "逆向 演员"
+  },
+  {
+    "id": "p010",
+    "actions": [
+      "-directed_by"
+    ],
+    "hops": 1,
+    "chain": "导演 → 电影",
+    "description": "逆向 导演"
+  },
+  {
+    "id": "p011",
+    "actions": [
+      "-written_by"
+    ],
+    "hops": 1,
+    "chain": "编剧 → 电影",
+    "description": "逆向 编剧"
+  },
+  {
+    "id": "p012",
+    "actions": [
+      "-release_year"
+    ],
+    "hops": 1,
+    "chain": "年份 → 电影",
+    "description": "逆向 上映年份"
+  },
+  {
+    "id": "p013",
+    "actions": [
+      "-has_genre"
+    ],
+    "hops": 1,
+    "chain": "类型 → 电影",
+    "description": "逆向 类型"
+  },
+  {
+    "id": "p014",
+    "actions": [
+      "-in_language"
+    ],
+    "hops": 1,
+    "chain": "语言 → 电影",
+    "description": "逆向 语言"
+  },
+  {
+    "id": "p015",
+    "actions": [
+      "-has_tags"
+    ],
+    "hops": 1,
+    "chain": "标签 → 电影",
+    "description": "逆向 标签"
+  },
+  {
+    "id": "p016",
+    "actions": [
+      "-has_imdb_rating"
+    ],
+    "hops": 1,
+    "chain": "评分 → 电影",
+    "description": "逆向 IMDb 评分"
+  },
+  {
+    "id": "p017",
+    "actions": [
+      "-has_imdb_votes"
+    ],
+    "hops": 1,
+    "chain": "票数 → 电影",
+    "description": "逆向 IMDb 票数"
+  },
+  {
+    "id": "p018",
+    "actions": [
+      "+starred_actors",
+      "-starred_actors"
+    ],
+    "hops": 2,
+    "chain": "电影 → 演员 → 电影",
+    "description": "正向 演员；逆向 演员"
+  },
+  {
+    "id": "p019",
+    "actions": [
+      "+directed_by",
+      "-directed_by"
+    ],
+    "hops": 2,
+    "chain": "电影 → 导演 → 电影",
+    "description": "正向 导演；逆向 导演"
+  },
+  {
+    "id": "p020",
+    "actions": [
+      "+written_by",
+      "-written_by"
+    ],
+    "hops": 2,
+    "chain": "电影 → 编剧 → 电影",
+    "description": "正向 编剧；逆向 编剧"
+  },
+  {
+    "id": "p021",
+    "actions": [
+      "-starred_actors",
+      "+starred_actors"
+    ],
+    "hops": 2,
+    "chain": "演员 → 电影 → 演员",
+    "description": "逆向 演员；正向 演员"
+  },
+  {
+    "id": "p022",
+    "actions": [
+      "-starred_actors",
+      "+directed_by"
+    ],
+    "hops": 2,
+    "chain": "演员 → 电影 → 导演",
+    "description": "逆向 演员；正向 导演"
+  },
+  {
+    "id": "p023",
+    "actions": [
+      "-starred_actors",
+      "+has_genre"
+    ],
+    "hops": 2,
+    "chain": "演员 → 电影 → 类型",
+    "description": "逆向 演员；正向 类型"
+  },
+  {
+    "id": "p024",
+    "actions": [
+      "-starred_actors",
+      "+in_language"
+    ],
+    "hops": 2,
+    "chain": "演员 → 电影 → 语言",
+    "description": "逆向 演员；正向 语言"
+  },
+  {
+    "id": "p025",
+    "actions": [
+      "-starred_actors",
+      "+written_by"
+    ],
+    "hops": 2,
+    "chain": "演员 → 电影 → 编剧",
+    "description": "逆向 演员；正向 编剧"
+  },
+  {
+    "id": "p026",
+    "actions": [
+      "-starred_actors",
+      "+release_year"
+    ],
+    "hops": 2,
+    "chain": "演员 → 电影 → 年份",
+    "description": "逆向 演员；正向 上映年份"
+  },
+  {
+    "id": "p027",
+    "actions": [
+      "-directed_by",
+      "+starred_actors"
+    ],
+    "hops": 2,
+    "chain": "导演 → 电影 → 演员",
+    "description": "逆向 导演；正向 演员"
+  },
+  {
+    "id": "p028",
+    "actions": [
+      "-directed_by",
+      "+directed_by"
+    ],
+    "hops": 2,
+    "chain": "导演 → 电影 → 导演",
+    "description": "逆向 导演；正向 导演"
+  },
+  {
+    "id": "p029",
+    "actions": [
+      "-directed_by",
+      "+has_genre"
+    ],
+    "hops": 2,
+    "chain": "导演 → 电影 → 类型",
+    "description": "逆向 导演；正向 类型"
+  },
+  {
+    "id": "p030",
+    "actions": [
+      "-directed_by",
+      "+in_language"
+    ],
+    "hops": 2,
+    "chain": "导演 → 电影 → 语言",
+    "description": "逆向 导演；正向 语言"
+  },
+  {
+    "id": "p031",
+    "actions": [
+      "-directed_by",
+      "+written_by"
+    ],
+    "hops": 2,
+    "chain": "导演 → 电影 → 编剧",
+    "description": "逆向 导演；正向 编剧"
+  },
+  {
+    "id": "p032",
+    "actions": [
+      "-directed_by",
+      "+release_year"
+    ],
+    "hops": 2,
+    "chain": "导演 → 电影 → 年份",
+    "description": "逆向 导演；正向 上映年份"
+  },
+  {
+    "id": "p033",
+    "actions": [
+      "-written_by",
+      "+starred_actors"
+    ],
+    "hops": 2,
+    "chain": "编剧 → 电影 → 演员",
+    "description": "逆向 编剧；正向 演员"
+  },
+  {
+    "id": "p034",
+    "actions": [
+      "-written_by",
+      "+directed_by"
+    ],
+    "hops": 2,
+    "chain": "编剧 → 电影 → 导演",
+    "description": "逆向 编剧；正向 导演"
+  },
+  {
+    "id": "p035",
+    "actions": [
+      "-written_by",
+      "+has_genre"
+    ],
+    "hops": 2,
+    "chain": "编剧 → 电影 → 类型",
+    "description": "逆向 编剧；正向 类型"
+  },
+  {
+    "id": "p036",
+    "actions": [
+      "-written_by",
+      "+in_language"
+    ],
+    "hops": 2,
+    "chain": "编剧 → 电影 → 语言",
+    "description": "逆向 编剧；正向 语言"
+  },
+  {
+    "id": "p037",
+    "actions": [
+      "-written_by",
+      "+written_by"
+    ],
+    "hops": 2,
+    "chain": "编剧 → 电影 → 编剧",
+    "description": "逆向 编剧；正向 编剧"
+  },
+  {
+    "id": "p038",
+    "actions": [
+      "-written_by",
+      "+release_year"
+    ],
+    "hops": 2,
+    "chain": "编剧 → 电影 → 年份",
+    "description": "逆向 编剧；正向 上映年份"
+  },
+  {
+    "id": "p039",
+    "actions": [
+      "+starred_actors",
+      "-starred_actors",
+      "+directed_by"
+    ],
+    "hops": 3,
+    "chain": "电影 → 演员 → 电影 → 导演",
+    "description": "正向 演员；逆向 演员；正向 导演"
+  },
+  {
+    "id": "p040",
+    "actions": [
+      "+starred_actors",
+      "-starred_actors",
+      "+has_genre"
+    ],
+    "hops": 3,
+    "chain": "电影 → 演员 → 电影 → 类型",
+    "description": "正向 演员；逆向 演员；正向 类型"
+  },
+  {
+    "id": "p041",
+    "actions": [
+      "+starred_actors",
+      "-starred_actors",
+      "+in_language"
+    ],
+    "hops": 3,
+    "chain": "电影 → 演员 → 电影 → 语言",
+    "description": "正向 演员；逆向 演员；正向 语言"
+  },
+  {
+    "id": "p042",
+    "actions": [
+      "+starred_actors",
+      "-starred_actors",
+      "+written_by"
+    ],
+    "hops": 3,
+    "chain": "电影 → 演员 → 电影 → 编剧",
+    "description": "正向 演员；逆向 演员；正向 编剧"
+  },
+  {
+    "id": "p043",
+    "actions": [
+      "+starred_actors",
+      "-starred_actors",
+      "+release_year"
+    ],
+    "hops": 3,
+    "chain": "电影 → 演员 → 电影 → 年份",
+    "description": "正向 演员；逆向 演员；正向 上映年份"
+  },
+  {
+    "id": "p044",
+    "actions": [
+      "+directed_by",
+      "-directed_by",
+      "+starred_actors"
+    ],
+    "hops": 3,
+    "chain": "电影 → 导演 → 电影 → 演员",
+    "description": "正向 导演；逆向 导演；正向 演员"
+  },
+  {
+    "id": "p045",
+    "actions": [
+      "+directed_by",
+      "-directed_by",
+      "+has_genre"
+    ],
+    "hops": 3,
+    "chain": "电影 → 导演 → 电影 → 类型",
+    "description": "正向 导演；逆向 导演；正向 类型"
+  },
+  {
+    "id": "p046",
+    "actions": [
+      "+directed_by",
+      "-directed_by",
+      "+in_language"
+    ],
+    "hops": 3,
+    "chain": "电影 → 导演 → 电影 → 语言",
+    "description": "正向 导演；逆向 导演；正向 语言"
+  },
+  {
+    "id": "p047",
+    "actions": [
+      "+directed_by",
+      "-directed_by",
+      "+written_by"
+    ],
+    "hops": 3,
+    "chain": "电影 → 导演 → 电影 → 编剧",
+    "description": "正向 导演；逆向 导演；正向 编剧"
+  },
+  {
+    "id": "p048",
+    "actions": [
+      "+directed_by",
+      "-directed_by",
+      "+release_year"
+    ],
+    "hops": 3,
+    "chain": "电影 → 导演 → 电影 → 年份",
+    "description": "正向 导演；逆向 导演；正向 上映年份"
+  },
+  {
+    "id": "p049",
+    "actions": [
+      "+written_by",
+      "-written_by",
+      "+starred_actors"
+    ],
+    "hops": 3,
+    "chain": "电影 → 编剧 → 电影 → 演员",
+    "description": "正向 编剧；逆向 编剧；正向 演员"
+  },
+  {
+    "id": "p050",
+    "actions": [
+      "+written_by",
+      "-written_by",
+      "+directed_by"
+    ],
+    "hops": 3,
+    "chain": "电影 → 编剧 → 电影 → 导演",
+    "description": "正向 编剧；逆向 编剧；正向 导演"
+  },
+  {
+    "id": "p051",
+    "actions": [
+      "+written_by",
+      "-written_by",
+      "+has_genre"
+    ],
+    "hops": 3,
+    "chain": "电影 → 编剧 → 电影 → 类型",
+    "description": "正向 编剧；逆向 编剧；正向 类型"
+  },
+  {
+    "id": "p052",
+    "actions": [
+      "+written_by",
+      "-written_by",
+      "+in_language"
+    ],
+    "hops": 3,
+    "chain": "电影 → 编剧 → 电影 → 语言",
+    "description": "正向 编剧；逆向 编剧；正向 语言"
+  },
+  {
+    "id": "p053",
+    "actions": [
+      "+written_by",
+      "-written_by",
+      "+release_year"
+    ],
+    "hops": 3,
+    "chain": "电影 → 编剧 → 电影 → 年份",
+    "description": "正向 编剧；逆向 编剧；正向 上映年份"
+  }
+]

@@ -1,0 +1,896 @@
+{
+  "generated_at": "2026-12-26T16:02:22",
+  "seed": 2026,
+  "sample_per_hop": 500,
+  "kb": {
+    "entities": 43234,
+    "triples": 134741,
+    "relations": 9,
+    "relation_counts": {
+      "starred_actors": 33735,
+      "directed_by": 15966,
+      "written_by": 19543,
+      "release_year": 16726,
+      "has_genre": 15895,
+      "in_language": 3482,
+      "has_tags": 28944,
+      "has_imdb_rating": 328,
+      "has_imdb_votes": 122
+    }
+  },
+  "fewshot": {
+    "examples": 4934,
+    "prototypes": 250,
+    "paths": 54
+  },
+  "weights": {
+    "retrieval": 1.609614,
+    "target": 1.028704,
+    "bridge": 0.983841,
+    "direction": 1.774678
+  },
+  "main": {
+    "1": {
+      "bfs": {
+        "n": 500,
+        "em": 0.944,
+        "f1": 0.98113,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 18.0,
+        "avg_expanded_nodes": 18.0,
+        "avg_latency_ms": 0.905,
+        "p50_latency_ms": 0.811,
+        "p95_latency_ms": 1.477,
+        "errors": [
+          {
+            "question": "what words describe [The Chase]",
+            "gold": [
+              "charlie sheen",
+              "kristy swanson",
+              "police"
+            ],
+            "predicted": [
+              "angie dickinson",
+              "arthur penn",
+              "charlie sheen",
+              "kristy swanson",
+              "marlon brando",
+              "police",
+              "robert redford"
+            ],
+            "path": [
+              "+has_tags"
+            ],
+            "found": true
+          },
+          {
+            "question": "what was the release date of the film [Prom Night]",
+            "gold": [
+              "2008"
+            ],
+            "predicted": [
+              "1980",
+              "2008"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who was the director of [The Secret Life of Walter Mitty]",
+            "gold": [
+              "Ben Stiller"
+            ],
+            "predicted": [
+              "Ben Stiller",
+              "Norman Z. McLeod"
+            ],
+            "path": [
+              "+directed_by"
+            ],
+            "found": true
+          },
+          {
+            "question": "what year was the movie [The Stepfather] released",
+            "gold": [
+              "2009"
+            ],
+            "predicted": [
+              "1987",
+              "2009"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who are the actors in [Monte Carlo]",
+            "gold": [
+              "Katie Cassidy",
+              "Leighton Meester",
+              "Selena Gomez"
+            ],
+            "predicted": [
+              "Jeanette MacDonald",
+              "Katie Cassidy",
+              "Leighton Meester",
+              "Selena Gomez"
+            ],
+            "path": [
+              "+starred_actors"
+            ],
+            "found": true
+          }
+        ]
+      },
+      "astar": {
+        "n": 500,
+        "em": 0.944,
+        "f1": 0.98113,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 8.094,
+        "avg_expanded_nodes": 9.094,
+        "avg_latency_ms": 0.858,
+        "p50_latency_ms": 0.765,
+        "p95_latency_ms": 1.417,
+        "errors": [
+          {
+            "question": "what words describe [The Chase]",
+            "gold": [
+              "charlie sheen",
+              "kristy swanson",
+              "police"
+            ],
+            "predicted": [
+              "angie dickinson",
+              "arthur penn",
+              "charlie sheen",
+              "kristy swanson",
+              "marlon brando",
+              "police",
+              "robert redford"
+            ],
+            "path": [
+              "+has_tags"
+            ],
+            "found": true
+          },
+          {
+            "question": "what was the release date of the film [Prom Night]",
+            "gold": [
+              "2008"
+            ],
+            "predicted": [
+              "1980",
+              "2008"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who was the director of [The Secret Life of Walter Mitty]",
+            "gold": [
+              "Ben Stiller"
+            ],
+            "predicted": [
+              "Ben Stiller",
+              "Norman Z. McLeod"
+            ],
+            "path": [
+              "+directed_by"
+            ],
+            "found": true
+          },
+          {
+            "question": "what year was the movie [The Stepfather] released",
+            "gold": [
+              "2009"
+            ],
+            "predicted": [
+              "1987",
+              "2009"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who are the actors in [Monte Carlo]",
+            "gold": [
+              "Katie Cassidy",
+              "Leighton Meester",
+              "Selena Gomez"
+            ],
+            "predicted": [
+              "Jeanette MacDonald",
+              "Katie Cassidy",
+              "Leighton Meester",
+              "Selena Gomez"
+            ],
+            "path": [
+              "+starred_actors"
+            ],
+            "found": true
+          }
+        ]
+      },
+      "mcts": {
+        "n": 500,
+        "em": 0.932,
+        "f1": 0.96913,
+        "found_rate": 0.988,
+        "evidence_rate": 0.988,
+        "avg_reach_calls": 18.0,
+        "avg_expanded_nodes": 19.0,
+        "avg_latency_ms": 1.283,
+        "p50_latency_ms": 1.011,
+        "p95_latency_ms": 1.761,
+        "errors": [
+          {
+            "question": "what words describe [The Chase]",
+            "gold": [
+              "charlie sheen",
+              "kristy swanson",
+              "police"
+            ],
+            "predicted": [
+              "angie dickinson",
+              "arthur penn",
+              "charlie sheen",
+              "kristy swanson",
+              "marlon brando",
+              "police",
+              "robert redford"
+            ],
+            "path": [
+              "+has_tags"
+            ],
+            "found": true
+          },
+          {
+            "question": "what was the release date of the film [Prom Night]",
+            "gold": [
+              "2008"
+            ],
+            "predicted": [
+              "1980",
+              "2008"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who was the director of [The Secret Life of Walter Mitty]",
+            "gold": [
+              "Ben Stiller"
+            ],
+            "predicted": [
+              "Ben Stiller",
+              "Norman Z. McLeod"
+            ],
+            "path": [
+              "+directed_by"
+            ],
+            "found": true
+          },
+          {
+            "question": "what films was [Abbas Tyrewala] a writer on",
+            "gold": [
+              "Main Hoon Na"
+            ],
+            "predicted": [],
+            "path": null,
+            "found": false
+          },
+          {
+            "question": "what year was the movie [The Stepfather] released",
+            "gold": [
+              "2009"
+            ],
+            "predicted": [
+              "1987",
+              "2009"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          }
+        ]
+      },
+      "hybrid": {
+        "n": 500,
+        "em": 0.944,
+        "f1": 0.98113,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 26.094,
+        "avg_expanded_nodes": 28.094,
+        "avg_latency_ms": 1.414,
+        "p50_latency_ms": 1.211,
+        "p95_latency_ms": 2.954,
+        "errors": [
+          {
+            "question": "what words describe [The Chase]",
+            "gold": [
+              "charlie sheen",
+              "kristy swanson",
+              "police"
+            ],
+            "predicted": [
+              "angie dickinson",
+              "arthur penn",
+              "charlie sheen",
+              "kristy swanson",
+              "marlon brando",
+              "police",
+              "robert redford"
+            ],
+            "path": [
+              "+has_tags"
+            ],
+            "found": true
+          },
+          {
+            "question": "what was the release date of the film [Prom Night]",
+            "gold": [
+              "2008"
+            ],
+            "predicted": [
+              "1980",
+              "2008"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who was the director of [The Secret Life of Walter Mitty]",
+            "gold": [
+              "Ben Stiller"
+            ],
+            "predicted": [
+              "Ben Stiller",
+              "Norman Z. McLeod"
+            ],
+            "path": [
+              "+directed_by"
+            ],
+            "found": true
+          },
+          {
+            "question": "what year was the movie [The Stepfather] released",
+            "gold": [
+              "2009"
+            ],
+            "predicted": [
+              "1987",
+              "2009"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who are the actors in [Monte Carlo]",
+            "gold": [
+              "Katie Cassidy",
+              "Leighton Meester",
+              "Selena Gomez"
+            ],
+            "predicted": [
+              "Jeanette MacDonald",
+              "Katie Cassidy",
+              "Leighton Meester",
+              "Selena Gomez"
+            ],
+            "path": [
+              "+starred_actors"
+            ],
+            "found": true
+          }
+        ]
+      },
+      "full": {
+        "n": 500,
+        "em": 0.944,
+        "f1": 0.98113,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 26.094,
+        "avg_expanded_nodes": 28.094,
+        "avg_latency_ms": 1.363,
+        "p50_latency_ms": 1.149,
+        "p95_latency_ms": 3.008,
+        "errors": [
+          {
+            "question": "what words describe [The Chase]",
+            "gold": [
+              "charlie sheen",
+              "kristy swanson",
+              "police"
+            ],
+            "predicted": [
+              "angie dickinson",
+              "arthur penn",
+              "charlie sheen",
+              "kristy swanson",
+              "marlon brando",
+              "police",
+              "robert redford"
+            ],
+            "path": [
+              "+has_tags"
+            ],
+            "found": true
+          },
+          {
+            "question": "what was the release date of the film [Prom Night]",
+            "gold": [
+              "2008"
+            ],
+            "predicted": [
+              "1980",
+              "2008"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who was the director of [The Secret Life of Walter Mitty]",
+            "gold": [
+              "Ben Stiller"
+            ],
+            "predicted": [
+              "Ben Stiller",
+              "Norman Z. McLeod"
+            ],
+            "path": [
+              "+directed_by"
+            ],
+            "found": true
+          },
+          {
+            "question": "what year was the movie [The Stepfather] released",
+            "gold": [
+              "2009"
+            ],
+            "predicted": [
+              "1987",
+              "2009"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "who are the actors in [Monte Carlo]",
+            "gold": [
+              "Katie Cassidy",
+              "Leighton Meester",
+              "Selena Gomez"
+            ],
+            "predicted": [
+              "Jeanette MacDonald",
+              "Katie Cassidy",
+              "Leighton Meester",
+              "Selena Gomez"
+            ],
+            "path": [
+              "+starred_actors"
+            ],
+            "found": true
+          }
+        ]
+      }
+    },
+    "2": {
+      "bfs": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 21.0,
+        "avg_expanded_nodes": 21.0,
+        "avg_latency_ms": 1.051,
+        "p50_latency_ms": 1.011,
+        "p95_latency_ms": 1.722,
+        "errors": []
+      },
+      "astar": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 6.742,
+        "avg_expanded_nodes": 10.896,
+        "avg_latency_ms": 0.887,
+        "p50_latency_ms": 0.778,
+        "p95_latency_ms": 1.496,
+        "errors": []
+      },
+      "mcts": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 11.668,
+        "avg_expanded_nodes": 18.668,
+        "avg_latency_ms": 1.507,
+        "p50_latency_ms": 1.469,
+        "p95_latency_ms": 2.453,
+        "errors": []
+      },
+      "hybrid": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 18.41,
+        "avg_expanded_nodes": 29.564,
+        "avg_latency_ms": 1.71,
+        "p50_latency_ms": 1.425,
+        "p95_latency_ms": 3.496,
+        "errors": []
+      },
+      "full": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 18.41,
+        "avg_expanded_nodes": 29.564,
+        "avg_latency_ms": 1.672,
+        "p50_latency_ms": 1.4,
+        "p95_latency_ms": 3.552,
+        "errors": []
+      }
+    },
+    "3": {
+      "bfs": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 15.0,
+        "avg_expanded_nodes": 15.0,
+        "avg_latency_ms": 1.359,
+        "p50_latency_ms": 1.27,
+        "p95_latency_ms": 2.345,
+        "errors": []
+      },
+      "astar": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 3.758,
+        "avg_expanded_nodes": 9.558,
+        "avg_latency_ms": 0.873,
+        "p50_latency_ms": 0.775,
+        "p95_latency_ms": 1.389,
+        "errors": []
+      },
+      "mcts": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 8.896,
+        "avg_expanded_nodes": 15.896,
+        "avg_latency_ms": 1.332,
+        "p50_latency_ms": 1.208,
+        "p95_latency_ms": 1.947,
+        "errors": []
+      },
+      "hybrid": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 12.654,
+        "avg_expanded_nodes": 25.454,
+        "avg_latency_ms": 1.704,
+        "p50_latency_ms": 1.504,
+        "p95_latency_ms": 3.308,
+        "errors": []
+      },
+      "full": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 12.654,
+        "avg_expanded_nodes": 25.454,
+        "avg_latency_ms": 1.813,
+        "p50_latency_ms": 1.373,
+        "p95_latency_ms": 3.271,
+        "errors": []
+      }
+    }
+  },
+  "heldout": {
+    "1": {
+      "n": 500,
+      "full": {
+        "n": 500,
+        "em": 0.94,
+        "f1": 0.97776,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 26.48,
+        "avg_expanded_nodes": 28.48,
+        "avg_latency_ms": 1.656,
+        "p50_latency_ms": 1.556,
+        "p95_latency_ms": 3.302,
+        "errors": [
+          {
+            "question": "what is a film written by [Don Hall]",
+            "gold": [
+              "Winnie the Pooh"
+            ],
+            "predicted": [
+              "Big Hero 6",
+              "Winnie the Pooh"
+            ],
+            "path": [
+              "-directed_by"
+            ],
+            "found": true
+          },
+          {
+            "question": "who was the director of [The General]",
+            "gold": [
+              "John Boorman"
+            ],
+            "predicted": [
+              "Buster Keaton",
+              "Clyde Bruckman",
+              "John Boorman"
+            ],
+            "path": [
+              "+directed_by"
+            ],
+            "found": true
+          },
+          {
+            "question": "what was the release year of the movie [The Family]",
+            "gold": [
+              "2013"
+            ],
+            "predicted": [
+              "1987",
+              "2013"
+            ],
+            "path": [
+              "+release_year"
+            ],
+            "found": true
+          },
+          {
+            "question": "what kind of film is [A Star Is Born]",
+            "gold": [
+              "Drama",
+              "Music"
+            ],
+            "predicted": [
+              "Drama",
+              "Music",
+              "Musical"
+            ],
+            "path": [
+              "+has_genre"
+            ],
+            "found": true
+          },
+          {
+            "question": "[Jennifer Westfeldt] was the director of which films",
+            "gold": [
+              "Friends with Kids"
+            ],
+            "predicted": [
+              "Friends with Kids",
+              "Kissing Jessica Stein"
+            ],
+            "path": [
+              "-written_by"
+            ],
+            "found": true
+          }
+        ]
+      }
+    },
+    "2": {
+      "n": 500,
+      "full": {
+        "n": 500,
+        "em": 0.998,
+        "f1": 0.99862,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 18.18,
+        "avg_expanded_nodes": 29.342,
+        "avg_latency_ms": 1.819,
+        "p50_latency_ms": 1.514,
+        "p95_latency_ms": 3.096,
+        "errors": [
+          {
+            "question": "the films written by [Johnny Knoxville] starred which actors",
+            "gold": [
+              "Bam Margera",
+              "Chris Pontius"
+            ],
+            "predicted": [
+              "Bam Margera",
+              "Brian Cox",
+              "Camilla Belle",
+              "Chris Isaak",
+              "Chris Pontius",
+              "Gabriel Macht",
+              "Joe Don Baker",
+              "Katherine Heigl"
+            ],
+            "path": [
+              "-starred_actors",
+              "+starred_actors"
+            ],
+            "found": true
+          }
+        ]
+      }
+    },
+    "3": {
+      "n": 500,
+      "full": {
+        "n": 500,
+        "em": 1.0,
+        "f1": 1.0,
+        "found_rate": 1.0,
+        "evidence_rate": 1.0,
+        "avg_reach_calls": 12.352,
+        "avg_expanded_nodes": 25.056,
+        "avg_latency_ms": 1.775,
+        "p50_latency_ms": 1.606,
+        "p95_latency_ms": 3.342,
+        "errors": []
+      }
+    }
+  },
+  "ablation": {
+    "retrieval_only": {
+      "weights": {
+        "retrieval": 1.609614,
+        "target": 0.0,
+        "bridge": 0.0,
+        "direction": 0.0
+      },
+      "by_hop": {
+        "1": {
+          "em": 0.898,
+          "f1": 0.93386,
+          "avg_reach_calls": 18.0
+        },
+        "2": {
+          "em": 0.888,
+          "f1": 0.90597,
+          "avg_reach_calls": 21.0
+        },
+        "3": {
+          "em": 0.836,
+          "f1": 0.87221,
+          "avg_reach_calls": 15.0
+        }
+      }
+    },
+    "parser_only": {
+      "weights": {
+        "retrieval": 0.0,
+        "target": 1.028704,
+        "bridge": 0.983841,
+        "direction": 1.774678
+      },
+      "by_hop": {
+        "1": {
+          "em": 0.934,
+          "f1": 0.97216,
+          "avg_reach_calls": 18.0
+        },
+        "2": {
+          "em": 0.996,
+          "f1": 0.9992,
+          "avg_reach_calls": 21.0
+        },
+        "3": {
+          "em": 0.966,
+          "f1": 0.9776,
+          "avg_reach_calls": 15.0
+        }
+      }
+    },
+    "hand_weights": {
+      "weights": {
+        "retrieval": 1.0,
+        "target": 1.0,
+        "bridge": 1.0,
+        "direction": 0.5
+      },
+      "by_hop": {
+        "1": {
+          "em": 0.944,
+          "f1": 0.98113,
+          "avg_reach_calls": 18.0
+        },
+        "2": {
+          "em": 0.996,
+          "f1": 0.9992,
+          "avg_reach_calls": 21.0
+        },
+        "3": {
+          "em": 0.994,
+          "f1": 0.99426,
+          "avg_reach_calls": 15.0
+        }
+      }
+    },
+    "ga_weights": {
+      "weights": {
+        "retrieval": 1.609614,
+        "target": 1.028704,
+        "bridge": 0.983841,
+        "direction": 1.774678
+      },
+      "by_hop": {
+        "1": {
+          "em": 0.944,
+          "f1": 0.98113,
+          "avg_reach_calls": 18.0
+        },
+        "2": {
+          "em": 1.0,
+          "f1": 1.0,
+          "avg_reach_calls": 21.0
+        },
+        "3": {
+          "em": 1.0,
+          "f1": 1.0,
+          "avg_reach_calls": 15.0
+        }
+      }
+    }
+  },
+  "abstention": {
+    "unknown_entity": {
+      "n": 100,
+      "abstention_rate": 1.0
+    },
+    "unsupported_attribute_1hop": {
+      "n": 100,
+      "abstention_rate": 1.0
+    },
+    "note": "unknown_entity uses a replaced bracketed entity; unsupported_attribute_1hop uses a known actor as anchor for a movie-attribute question."
+  }
+}

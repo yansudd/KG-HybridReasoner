@@ -1,0 +1,66 @@
+[
+  {
+    "id": "demo-1hop-1",
+    "hop": 1,
+    "title": "单跳 · 演员作品",
+    "note": "从演员出发，沿反向 starred_actors 找到电影。",
+    "question": "what does [Bug Hall] appear in",
+    "gold": ["Honey, We Shrunk Ourselves"]
+  },
+  {
+    "id": "demo-1hop-2",
+    "hop": 1,
+    "title": "单跳 · 上映年份",
+    "note": "电影 → release_year，读取唯一的上映年份。",
+    "question": "what is the release year of the film [Darkness]",
+    "gold": ["2002"]
+  },
+  {
+    "id": "demo-2hop-1",
+    "hop": 2,
+    "title": "两跳 · 导演—电影—语言",
+    "note": "先由导演找到其作品，再读取作品语言。",
+    "question": "what are the primary languages in the movies directed by [Emmanuel Laurent]",
+    "gold": ["French"]
+  },
+  {
+    "id": "demo-2hop-2",
+    "hop": 2,
+    "title": "两跳 · 演员—电影—年份",
+    "note": "先由演员找到参演电影，再聚合上映年份。",
+    "question": "when were the movies starred by [Amy Acker] released",
+    "gold": ["1993", "2012"]
+  },
+  {
+    "id": "demo-2hop-3",
+    "hop": 2,
+    "title": "两跳 · 演员—电影—类型",
+    "note": "演员 → 参演电影 → 作品类型。",
+    "question": "what genres are the films acted by [Tygh Runyan] in",
+    "gold": ["Drama", "Romance", "Thriller"]
+  },
+  {
+    "id": "demo-3hop-1",
+    "hop": 3,
+    "title": "三跳 · 编剧—电影—导演",
+    "note": "典型三段组合：编剧作品 → 作品导演。",
+    "question": "who directed movies for the writer of [Permanent Vacation]",
+    "gold": ["Jim Jarmusch"]
+  },
+  {
+    "id": "demo-3hop-2",
+    "hop": 3,
+    "title": "三跳 · 编剧—电影—类型",
+    "note": "先定位编剧的代表作，再抽取这些作品的类型。",
+    "question": "what types are the movies written by the writer of [The Devil to Pay!]",
+    "gold": ["Drama", "Romance", "Comedy", "War"]
+  },
+  {
+    "id": "demo-3hop-3",
+    "hop": 3,
+    "title": "三跳 · 共享演员的多跳推理",
+    "note": "共享演员路径，候选路径较多，适合观察搜索过程。",
+    "question": "the films that share actors with the film [Joe Dirt] are directed by who",
+    "gold": ["Dennis Dugan", "Peter Segal", "Irwin Winkler", "Penelope Spheeris", "Jonathan King"]
+  }
+]

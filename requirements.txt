@@ -1,0 +1,2 @@
+# KG-HybridReasoner core demo has no third-party Python dependencies.
+# Python 3.10+ is required.
